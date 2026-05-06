@@ -1,0 +1,255 @@
+Profa. Me. Daniela Tereza Ascencio Russi
+
+                            daniela@unoeste.br
+      Coloração
+
+· A coloração de um grafo é a atribuição de cores de para todos os
+     vértices de G, de tal forma que vértices adjacentes tenham cores
+     diferentes.
+
+· Seja G (V, A) um grafo e C = {Ci | 1 < i < n} um conjunto de
+     cores.
+
+· Uma K-coloração é uma coloração que utiliza K cores.
+
+­ Exemplo: C={V(erde), L(aranja), A(zul)}, onde K = 3
+
+   A                                                   A
+
+                                                          V
+
+L     V
+
+                                                       L
+           K-coloração
+
+   Grafo     Grafo
+completo?  bipartido?
+      K-coloração
+
+· Completo: Um grafo completo de      · Bipartido: pode ser dividido em dois
+    v vértices, também conhecido por
+    kv necessita de v cores, já que        conjuntos U e V tal que não existam
+    cada vértice está ligado a todos       arestas dentro de cada conjunto, logo
+    os outros.                             é bicolorível.
+
+                         1            A     B     C     D                         U
+
+2  3
+
+      4                                  1     2     3     V
+Problema das 4 cores
+
+· Problema: Dado um mapa qualquer (no plano), podemos colori-lo
+    com apenas 4 cores? Ao colorir, é preciso garantir que as regiões
+    adjacentes são coloridas com cores diferentes.
+
+                  1      4
+
+1        4            5
+      5        3
+
+    2             2      3
+                        Algoritmos
+
+1. Algoritmo Ingênuo
+2. Algoritmo Maior Primeiro (Welsh ­ Powell)
+
+   A        Tabela de Cores A                 B  F
+
+                        123456
+
+B     F  A                      B             A  C  D
+
+         B                      C             B  D  E
+
+         C
+      E
+C                    D          D             B  C  E  F
+
+   D     E                      E             C  D  F
+
+         F
+
+                                F             A  D  E
+                       Algoritmos
+
+1. Algoritmo Ingênuo:                   2.  Algoritmo Maior Primeiro:
+
+­ Inserir na fila < busca em largura>:      ­ Inserir na fila < busca em largura, usando a
+                                                ordem do maior grau>:
+         · não tem cor atribuída
+         · não está na fila                          · não tem cor atribuída
+                                                     · não está na fila
+­ Remover da fila:
+                                            ­ Remover da fila:
+· Cor atribuída
+                                                     · Cor atribuída
+A      B  F         Tabela de Cores
+
+B      A  C  D           123456
+                   A
+C      B  D  E     B
+                   C
+*D     B  C  E  F  D
+                   E
+E      C  D  F     F
+
+F      A  D  E
+
+Fila:
+A   B  F          Tabela de Cores
+
+B   A  C   D           123456
+                 A
+C   B  D   E     BX
+                 CX
+*D  B  C   E  F  D1
+                 EX
+E   C  D   F     FX
+
+F   A  D   E
+
+Fila:
+D­B­C­E­F
+A   B  F         Tabela de Cores
+
+                     123456
+
+*B  A  C   D     A   X
+
+C   B  D   E     BX2
+
+                 CXX
+
+D   B  C   E  F  D1 X
+
+                 EX
+
+E   C  D   F     FX
+
+F   A  D   E
+
+Fila:
+D­B­C­E­F
+B­C­E­F­A
+A   B  F         Tabela de Cores
+
+                     123456
+
+B   A  C   D     A   X
+
+*C  B  D   E     BX2 X
+
+                 CXX3
+
+D   B  C   E  F  D1 XX
+
+                 EX     X
+
+E   C  D   F     FX
+
+F   A  D   E
+
+Fila:
+D­B­C­E­F
+B­C­E­F­A
+C­E­F­A
+A   B      F        Tabela de Cores
+
+    A      C            123456
+
+B             D     A  X
+
+C   B      D  E     BX2 X
+
+                    CXX3
+
+D   B      C  E  F  D1 XX
+
+*E  C      D  F     EX2 X
+
+                    FXX
+
+F   A      D  E
+
+Fila:
+D­B­C­E­F
+B­C­E­F­A
+C­E­F­A
+E­F­A
+A   B      F        Tabela de Cores
+
+    A      C            123456
+
+B             D     A  X
+
+C   B      D  E     BX2 X
+
+                    CXX3
+
+D   B      C  E  F  D1 XX
+
+E   C      D  F     EX2 X
+
+                    FXX3
+
+*F  A      D  E
+
+Fila:
+D­B­C­E­F
+B­C­E­F­A
+C­E­F­A
+E­F­A
+F­A
+*A  B      F         Tabela de Cores
+
+B   A      C  D           123456
+                    A1 XX
+C   B      D  E     BX2 X
+                    CXX3
+D   B      C  E  F  D1 XX
+                    EX2 X
+E   C      D  F     FXX3
+
+F   A      D  E
+
+Fila:
+D­B­C­E­F
+B­C­E­F­A
+C­E­F­A
+E­F­A
+F ­A
+A
+Atividade 2
+
+           O grafo representa o mapa rodoviário de uma região do estado. Os vértices representam
+           cidades e os arestas, estradas. Em cada cidade, o governo espera construir uma das
+           seguintes obras: um teatro, um centro de esportes, uma piscina. Isto é, apenas uma e
+           sempre uma obra em cada cidade. Decidiu-se que duas cidades ligadas por uma estrada não
+           devem possuir obras semelhantes.
+
+                          ­ G=(V,A)
+                          ­ V={1,2,3,4,5,6,7,8}
+                          ­ A={(1,2), (1,3), (1,5), (2,3), (2,6), (2,7), (3,4), (3,8), (4,5), (6,8), (7,8)}
+
+                           É possível atribuir obras a cidades de acordo com essa restrição? Que
+                           problema em teoria dos grafos é equivalente a este?
+Atividade 3
+
+         O Departamento de Informática pretende oferecer 7 disciplinas para 7º Termo do Curso de
+         Sistemas de Informação no próximo semestre, mas algumas disciplinas não podem ser
+         ministradas num mesmo período:
+
+                       (E) ­ Estágio Supervisionado e não pode chocar com 3, 4, 6 e 7.
+                       (P) ­ Projeto e não pode chocar com 3, 5, e 7.
+                       (D) ­ Direito e não pode chocar com 1, 2, 5, 6 e 7.
+                       (C) ­ Compiladores e não pode chocar com 1, 5, 6 e 7.
+                       (IA) ­ Inteligência Artificial e não pode chocar com 2, 3, 4 e 7.
+                       (M) ­ Metodologia de Pesquisa e não pode chocar com 1, 3 e 4.
+                       (R) ­ Redes II e não pode chocar com 1, 2, 3, 4 e 5.
+
+                          Considerando que cada disciplina é dada num período, como determinar
+                          o menor número de períodos necessários para que as sete disciplinas
+                          possam ser oferecidas? Como ficariam os horários x disciplinas?
+
